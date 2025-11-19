@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metalcore | 愤怒与旋律的宏大叙事</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;700&family=Roboto:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'metal-black': '#050505',
+                        'metal-dark': '#121212',
+                        'metal-gray': '#1e1e1e',
+                        'blood-red': '#881313',
+                        'accent-red': '#dc2626',
+                        'zinc-800': '#27272a',
+                        'zinc-900': '#18181b',
+                    },
+                    fontFamily: {
+                        sans: ['Roboto', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(5,5,5,1)), url('https://images.unsplash.com/photo-1506157786151-b8491531f063?q=80&w=2070&auto=format&fit=crop')",
+                        'noise': "url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.8%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22 opacity=%220.04%22/%3E%3C/svg%3E')",
+                        'texture-grid': "radial-gradient(circle, #333 1px, transparent 1px)",
+                    },
+                    backgroundSize: {
+                        'grid-size': '20px 20px'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #881313; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #dc2626; }
+
+        .text-shadow-lg { text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.9); }
+        .clip-path-slant-bottom { clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%); }
+        .clip-path-slant-top { clip-path: polygon(0 15%, 100% 0, 100% 100%, 0 100%); }
+        
+        /* Glitch Effect Keyframes */
+        @keyframes glitch-text {
+            0% { transform: translate(0); text-shadow: -2px 0 #ff00c1, 2px 0 #00fff9; }
+            25% { transform: translate(-2px, 2px); text-shadow: -2px -2px #ff00c1, 2px 2px #00fff9; }
+            50% { transform: translate(2px, -2px); text-shadow: 2px 2px #ff00c1, -2px -2px #00fff9; }
+            75% { transform: translate(-2px, -2px); text-shadow: -2px 2px #ff00c1, 2px -2px #00fff9; }
+            100% { transform: translate(0); text-shadow: -2px 0 #ff00c1, 2px 0 #00fff9; }
+        }
+        .group:hover .glitch-target { animation: glitch-text 0.4s infinite; }
+
+        .album-card:hover img { transform: scale(1.05); }
+    </style>
+</head>
+<body class="bg-metal-black text-gray-300 font-sans overflow-x-hidden selection:bg-accent-red selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-metal-black/95 backdrop-blur-sm border-b border-white/5 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-display font-bold tracking-widest text-white uppercase flex items-center gap-2 group cursor-pointer">
+                <i class="fas fa-bolt text-accent-red group-hover:animate-pulse"></i> METALCORE
+            </div>
+            <div class="hidden lg:flex space-x-6 text-xs font-bold uppercase tracking-widest text-gray-400">
+                <a href="#home" class="hover:text-white transition-colors">首页</a>
+                <a href="#intro" class="hover:text-white transition-colors">起源</a>
+                <a href="#history" class="hover:text-white transition-colors">历史</a>
+                <a href="#subgenres" class="hover:text-white transition-colors">流派</a>
+                <a href="#characteristics" class="hover:text-white transition-colors">特征</a>
+                <a href="#albums" class="hover:text-white transition-colors">专辑</a>
+                <a href="#bands" class="hover:text-white transition-colors">乐队</a>
+                <a href="#culture" class="hover:text-white transition-colors">文化</a>
+            </div>
+            <button id="mobile-menu-btn" class="lg:hidden text-white text-xl"><i class="fas fa-bars"></i></button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden bg-zinc-900 border-b border-red-900 flex-col items-center py-4 shadow-2xl lg:hidden absolute w-full">
+            <a href="#intro" class="block w-full text-center py-3 text-sm uppercase tracking-widest hover:bg-zinc-800 text-white border-b border-zinc-800">起源</a>
+            <a href="#history" class="block w-full text-center py-3 text-sm uppercase tracking-widest hover:bg-zinc-800 text-white border-b border-zinc-800">历史</a>
+            <a href="#subgenres" class="block w-full text-center py-3 text-sm uppercase tracking-widest hover:bg-zinc-800 text-white border-b border-zinc-800">流派</a>
+            <a href="#bands" class="block w-full text-center py-3 text-sm uppercase tracking-widest hover:bg-zinc-800 text-white">乐队</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="relative h-[100vh] flex items-center justify-center bg-hero-pattern bg-cover bg-center bg-fixed bg-no-repeat clip-path-slant-bottom">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-black/20 to-metal-black"></div>
+        
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto pt-20">
+            <div class="flex items-center justify-center gap-4 mb-6 opacity-0 animate-[fadeIn_1s_ease-out_forwards]">
+                <div class="h-[1px] w-12 bg-accent-red"></div>
+                <span class="text-accent-red font-display tracking-[0.4em] text-sm font-bold uppercase">Aggression Meets Melody</span>
+                <div class="h-[1px] w-12 bg-accent-red"></div>
+            </div>
+            
+            <h1 class="text-7xl md:text-9xl font-display font-bold text-white mb-8 text-shadow-lg uppercase tracking-tighter leading-none opacity-0 animate-[fadeInUp_1s_ease-out_0.3s_forwards]">
+                Metal<span class="text-transparent bg-clip-text bg-gradient-to-br from-red-500 to-red-900">core</span>
+            </h1>
+            
+            <p class="text-lg md:text-2xl text-gray-300 font-light mb-12 leading-relaxed max-w-3xl mx-auto opacity-0 animate-[fadeInUp_1s_ease-out_0.6s_forwards]">
+                当 <strong>Hardcore Punk</strong> 的原始愤怒撞击 <strong>Extreme Metal</strong> 的技术精密。
+                <br class="hidden md:block">这是关于崩溃（Breakdown）、旋律与宣泄的极致艺术。
+            </p>
+            
+            <div class="flex flex-col md:flex-row gap-6 justify-center opacity-0 animate-[fadeInUp_1s_ease-out_0.9s_forwards]">
+                <a href="#intro" class="px-10 py-4 bg-accent-red text-white font-bold uppercase tracking-widest hover:bg-red-600 transition-all shadow-[0_0_20px_rgba(220,38,38,0.5)] hover:shadow-[0_0_30px_rgba(220,38,38,0.8)]">
+                    探索起源
+                </a>
+                <a href="#bands" class="px-10 py-4 border border-white/30 text-white font-bold uppercase tracking-widest hover:bg-white hover:text-black transition-all backdrop-blur-sm">
+                    聆听代表作
+                </a>
+            </div>
+        </div>
+
+        <!-- Ambient Particles (Simulated with simple divs) -->
+        <div class="absolute top-1/4 left-1/4 w-2 h-2 bg-red-500 rounded-full opacity-50 animate-ping"></div>
+        <div class="absolute bottom-1/3 right-1/4 w-3 h-3 bg-white rounded-full opacity-20 animate-pulse"></div>
+    </header>
+
+    <!-- [RESTORED] Intro/Origins Section from V1 -->
+    <section id="intro" class="py-24 bg-metal-dark relative border-b border-white/5">
+        <div class="absolute inset-0 bg-noise opacity-20 pointer-events-none"></div>
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="w-full md:w-1/2">
+                    <div class="relative">
+                        <div class="absolute -inset-4 bg-accent-red/20 rounded-lg blur-lg"></div>
+                        <img src="https://images.unsplash.com/photo-1514525253440-b393452e8d26?q=80&w=1000&auto=format&fit=crop" alt="Mosh pit" class="relative rounded-lg shadow-2xl border border-zinc-700 grayscale hover:grayscale-0 transition-all duration-700 object-cover h-96 w-full">
+                        <div class="absolute bottom-4 left-4 bg-black/80 px-4 py-2 text-xs text-accent-red font-bold uppercase tracking-wider border-l-2 border-accent-red">
+                            The Mosh Pit Culture
+                        </div>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2 space-y-6">
+                    <h2 class="text-4xl md:text-5xl font-display font-bold text-white mb-2">
+                        <span class="text-accent-red">起源</span> 与定义
+                    </h2>
+                    <div class="h-1 w-20 bg-accent-red mb-6"></div>
+                    <p class="text-gray-400 leading-relaxed text-lg">
+                        Metalcore（金属核）起源于 20 世纪 90 年代初的美国，是一种融合了 **Extreme Metal（极端金属）** 的吉他 riff 和 **Hardcore Punk（硬核朋克）** 节奏及态度的流派。
+                    </p>
+                    <p class="text-gray-400 leading-relaxed">
+                        早期的先驱如 Earth Crisis 和 Converge 定义了这一风格的原始形态。到了 2000 年代初（NWOAHM 时期），随着 Killswitch Engage 等乐队的崛起，旋律性被大幅引入，使得 Metalcore 成为当时商业上最成功的重型音乐流派之一。
+                    </p>
+                    <ul class="space-y-4 mt-4">
+                        <li class="flex items-center text-gray-300">
+                            <i class="fas fa-skull text-accent-red mr-4 text-xl"></i> 
+                            <span><strong>90s:</strong> Crossover Thrash & Hardcore 的原始碰撞</span>
+                        </li>
+                        <li class="flex items-center text-gray-300">
+                            <i class="fas fa-guitar text-accent-red mr-4 text-xl"></i> 
+                            <span><strong>00s:</strong> 哥德堡之声 (Melodic Death) 的旋律注入</span>
+                        </li>
+                        <li class="flex items-center text-gray-300">
+                            <i class="fas fa-network-wired text-accent-red mr-4 text-xl"></i> 
+                            <span><strong>10s+:</strong> 电子、氛围与 Djent 的现代进化</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- History Timeline Section (Deep Dive) -->
+    <section id="history" class="py-24 bg-metal-black relative">
+        <div class="absolute inset-0 bg-noise opacity-10 pointer-events-none"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-20">
+                <h2 class="text-5xl font-display font-bold text-white mb-4">编年史 <span class="text-zinc-600 text-3xl align-top">Timeline</span></h2>
+                <div class="w-24 h-1 bg-accent-red mx-auto"></div>
+                <p class="mt-6 text-gray-400 max-w-2xl mx-auto">
+                    Metalcore 并非一夜诞生。它是几十年来地下音乐场景碰撞、融合与进化的产物。
+                </p>
+            </div>
+
+            <div class="space-y-24">
+                <!-- Era 1: The Roots -->
+                <div class="flex flex-col md:flex-row gap-12 items-center group">
+                    <div class="w-full md:w-1/2">
+                        <div class="relative overflow-hidden rounded-lg shadow-2xl border border-zinc-800">
+                            <div class="absolute inset-0 bg-accent-red/10 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
+                            <img src="https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?q=80&w=1000&auto=format&fit=crop" class="w-full h-[300px] object-cover grayscale group-hover:grayscale-0 transition-all duration-700 transform group-hover:scale-105" alt="Hardcore Roots">
+                            <div class="absolute bottom-0 left-0 bg-black/90 px-6 py-3 text-white font-display text-xl border-t border-accent-red">
+                                1989 - 1995
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2 space-y-6">
+                        <h3 class="text-3xl font-bold text-white font-display flex items-center gap-4">
+                            <span class="text-5xl text-zinc-700">01</span>
+                            萌芽与跨界
+                            <span class="text-xs bg-zinc-800 text-zinc-400 px-2 py-1 rounded ml-auto">Crossover Thrash</span>
+                        </h3>
+                        <p class="text-gray-400 leading-relaxed">
+                            在 80 年代末，**Crossover Thrash** 乐队（如 D.R.I., Suicidal Tendencies）打破了金属与朋克的界限。随后，纽约硬核（NYHC）场景开始变得更重。
+                            <br><br>
+                            像 <strong>Integrity</strong> 和 <strong>Earth Crisis</strong> 这样的乐队开始引入重金属的 riff 和末日般的氛围，同时保持硬核朋克的伦理和简单粗暴的节奏。此时的风格被称为 "Metallic Hardcore"，是 Metalcore 的雏形。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Era 2: The Melodic Revolution -->
+                <div class="flex flex-col md:flex-row-reverse gap-12 items-center group">
+                    <div class="w-full md:w-1/2">
+                        <div class="relative overflow-hidden rounded-lg shadow-2xl border border-zinc-800">
+                            <div class="absolute inset-0 bg-blue-900/10 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
+                            <img src="https://images.unsplash.com/photo-1459749411177-0473ef71617b?q=80&w=1000&auto=format&fit=crop" class="w-full h-[300px] object-cover grayscale group-hover:grayscale-0 transition-all duration-700 transform group-hover:scale-105" alt="Melodic Era">
+                            <div class="absolute bottom-0 right-0 bg-black/90 px-6 py-3 text-white font-display text-xl border-t border-blue-500">
+                                1999 - 2008
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2 space-y-6 text-right md:text-left">
+                        <h3 class="text-3xl font-bold text-white font-display flex items-center gap-4 md:flex-row-reverse md:justify-end">
+                            <span class="text-5xl text-zinc-700">02</span>
+                            旋律化与商业爆发
+                            <span class="text-xs bg-zinc-800 text-zinc-400 px-2 py-1 rounded mr-auto md:mr-0 md:ml-auto">NWOAHM</span>
+                        </h3>
+                        <p class="text-gray-400 leading-relaxed">
+                            这是 Metalcore 的黄金时代。美国乐队深受瑞典**哥德堡之声**（如 At The Gates, In Flames）的启发，将优美的双吉他旋律和清嗓副歌引入了这种原本粗糙的音乐。
+                            <br><br>
+                            <strong>Killswitch Engage</strong>, <strong>As I Lay Dying</strong>, 和 <strong>Avenged Sevenfold</strong> (早期) 将这种风格带入主流视野，MTV 开始播放这些带有 Breakdowns 的 MV。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Era 3: Modern Era -->
+                <div class="flex flex-col md:flex-row gap-12 items-center group">
+                    <div class="w-full md:w-1/2">
+                        <div class="relative overflow-hidden rounded-lg shadow-2xl border border-zinc-800">
+                            <div class="absolute inset-0 bg-purple-900/10 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
+                            <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=1000&auto=format&fit=crop" class="w-full h-[300px] object-cover grayscale group-hover:grayscale-0 transition-all duration-700 transform group-hover:scale-105" alt="Modern Era">
+                            <div class="absolute bottom-0 left-0 bg-black/90 px-6 py-3 text-white font-display text-xl border-t border-purple-500">
+                                2009 - Present
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2 space-y-6">
+                        <h3 class="text-3xl font-bold text-white font-display flex items-center gap-4">
+                            <span class="text-5xl text-zinc-700">03</span>
+                            前卫、电子与 Djent
+                            <span class="text-xs bg-zinc-800 text-zinc-400 px-2 py-1 rounded ml-auto">Progressive</span>
+                        </h3>
+                        <p class="text-gray-400 leading-relaxed">
+                            随着 Djent 运动的兴起，Metalcore 开始追求更低的定弦和更复杂的切分音节奏。同时，<strong>Bring Me The Horizon</strong> 开启了电子乐融合的大门。
+                            <br><br>
+                            现在的 Metalcore 包罗万象，从极致的技术流（Technical）到充满氛围感的（Ambient），甚至融合了 Pop 和 Hip-hop 元素。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sub-genres Tabs/Grid -->
+    <section id="subgenres" class="py-20 bg-metal-dark border-t border-zinc-900">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-display font-bold text-white mb-12 text-center">风格 <span class="text-accent-red">光谱</span></h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Subgenre Card 1 -->
+                <div class="bg-zinc-900 p-6 border-l-4 border-blue-500 hover:bg-zinc-800 transition-all">
+                    <h3 class="text-xl font-bold text-white mb-2">Melodic Metalcore</h3>
+                    <p class="text-xs text-gray-500 mb-4 uppercase tracking-wider">The Gothenburg Influence</p>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        最主流的子流派。强调吉他 riff 的旋律性，通常采用“死嗓主歌+清嗓副歌”的结构。
+                        <br><span class="text-blue-400 text-xs mt-2 block">例如: Trivium, All That Remains</span>
+                    </p>
+                </div>
+
+                <!-- Subgenre Card 2 -->
+                <div class="bg-zinc-900 p-6 border-l-4 border-yellow-500 hover:bg-zinc-800 transition-all">
+                    <h3 class="text-xl font-bold text-white mb-2">Mathcore</h3>
+                    <p class="text-xs text-gray-500 mb-4 uppercase tracking-wider">Chaos & Complexity</p>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        极端复杂，充满不规则拍号（Odd time signatures）和不协和音。听感混乱但技术要求极高。
+                        <br><span class="text-yellow-400 text-xs mt-2 block">例如: The Dillinger Escape Plan, Botch</span>
+                    </p>
+                </div>
+
+                <!-- Subgenre Card 3 -->
+                <div class="bg-zinc-900 p-6 border-l-4 border-green-500 hover:bg-zinc-800 transition-all">
+                    <h3 class="text-xl font-bold text-white mb-2">Progressive Metalcore</h3>
+                    <p class="text-xs text-gray-500 mb-4 uppercase tracking-wider">Atmosphere & Djent</p>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        融合了 Djent 的低音切分节奏和氛围音乐（Ambient）的空间感。通常歌词更具哲学性。
+                        <br><span class="text-green-400 text-xs mt-2 block">例如: Erra, Invent Animate, Periphery</span>
+                    </p>
+                </div>
+
+                <!-- Subgenre Card 4 -->
+                <div class="bg-zinc-900 p-6 border-l-4 border-purple-500 hover:bg-zinc-800 transition-all">
+                    <h3 class="text-xl font-bold text-white mb-2">Electronicore</h3>
+                    <p class="text-xs text-gray-500 mb-4 uppercase tracking-wider">Synth & Dance</p>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        将 Trance, Techno 或 Dubstep 电子舞曲元素与 Breakdown 结合。派对氛围浓厚。
+                        <br><span class="text-purple-400 text-xs mt-2 block">例如: Attack Attack!, I See Stars, Crossfaith</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deep Characteristics Section -->
+    <section id="characteristics" class="py-24 bg-zinc-900 relative overflow-hidden">
+        <!-- Background Elements -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-accent-red/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col lg:flex-row gap-16">
+                <div class="lg:w-1/3">
+                    <h2 class="text-6xl font-display font-bold text-white mb-8 leading-tight">
+                        解构<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-gray-100 to-gray-600">声音</span>
+                    </h2>
+                    <p class="text-gray-400 text-lg leading-relaxed mb-8">
+                        Metalcore 的声音不仅仅是响亮。它是一种精密的架构，由特定的元素搭建而成，旨在最大限度地调动听众的肾上腺素。
+                    </p>
+                    <div class="p-6 bg-black/50 border border-zinc-700 rounded-xl">
+                        <h4 class="text-white font-bold mb-2"><i class="fas fa-quote-left text-accent-red mr-2"></i>歌词主题</h4>
+                        <p class="text-sm text-gray-500">
+                            不同于死亡金属的血腥或黑金属的撒旦崇拜，Metalcore 的歌词通常关注<strong class="text-gray-300">个人斗争、政治不公、团结</strong>以及内心的痛苦与救赎。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="lg:w-2/3 grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Tech Card 1 -->
+                    <div class="group bg-metal-black p-8 rounded-sm border-t-4 border-accent-red hover:bg-zinc-800 transition-all duration-300">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-2xl font-bold text-white font-display">The Breakdown</h3>
+                            <i class="fas fa-level-down-alt text-3xl text-zinc-700 group-hover:text-accent-red transition-colors"></i>
+                        </div>
+                        <p class="text-gray-400 leading-relaxed">
+                            歌曲的高潮并非总是音高最高处。在 Metalcore 中，通过突然降低速度（Half-time），吉他手演奏切分音极强的开放弦闷音（Open-string Palm Mutes），配合底鼓，制造出一种适合 Mosh 的沉重律动。
+                        </p>
+                    </div>
+
+                    <!-- Tech Card 2 -->
+                    <div class="group bg-metal-black p-8 rounded-sm border-t-4 border-blue-600 hover:bg-zinc-800 transition-all duration-300">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-2xl font-bold text-white font-display">Vocal Dynamics</h3>
+                            <i class="fas fa-microphone-lines text-3xl text-zinc-700 group-hover:text-blue-600 transition-colors"></i>
+                        </div>
+                        <p class="text-gray-400 leading-relaxed">
+                            主唱通常掌握多种发声技巧：<br>
+                            <span class="text-white">• Fry Scream:</span> 高频尖叫，穿透力强。<br>
+                            <span class="text-white">• False Chord:</span> 低频咆哮，厚重有力。<br>
+                            <span class="text-white">• Clean Vocals:</span> 旋律优美，提供情感对比。
+                        </p>
+                    </div>
+
+                    <!-- Tech Card 3 -->
+                    <div class="group bg-metal-black p-8 rounded-sm border-t-4 border-yellow-500 hover:bg-zinc-800 transition-all duration-300">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-2xl font-bold text-white font-display">Guitar Work</h3>
+                            <i class="fas fa-guitar text-3xl text-zinc-700 group-hover:text-yellow-500 transition-colors"></i>
+                        </div>
+                        <p class="text-gray-400 leading-relaxed">
+                            大量使用 <strong>Drop Tuning</strong>（如 Drop C, Drop A#）。典型的演奏技巧包括 Pedal Points（在旋律音和低音空弦间交替）和复杂的琶音（Arpeggios）。
+                        </p>
+                    </div>
+
+                    <!-- Tech Card 4 -->
+                    <div class="group bg-metal-black p-8 rounded-sm border-t-4 border-purple-500 hover:bg-zinc-800 transition-all duration-300">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-2xl font-bold text-white font-display">Production</h3>
+                            <i class="fas fa-sliders-h text-3xl text-zinc-700 group-hover:text-purple-500 transition-colors"></i>
+                        </div>
+                        <p class="text-gray-400 leading-relaxed">
+                            现代 Metalcore 以极度干净、压缩感强（Compressed）的制作闻名。鼓声通常经过采样触发（Triggered）增强，以保证在极快速度下依然颗粒分明。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Essential Albums Wall -->
+    <section id="albums" class="py-20 bg-metal-dark border-y border-white/5">
+        <div class="container mx-auto px-6">
+            <div class="flex items-end justify-between mb-12">
+                <div>
+                    <h2 class="text-4xl font-display font-bold text-white">必听 <span class="text-accent-red">圣经</span></h2>
+                    <p class="text-gray-500 mt-2">如果你想了解这个流派，从这 8 张专辑开始。</p>
+                </div>
+                <div class="hidden md:flex gap-2">
+                     <div class="w-3 h-3 bg-accent-red rounded-full"></div>
+                     <div class="w-3 h-3 bg-zinc-700 rounded-full"></div>
+                     <div class="w-3 h-3 bg-zinc-700 rounded-full"></div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- Album 1 -->
+                <div class="album-card group cursor-pointer">
+                    <div class="overflow-hidden rounded-lg mb-3 relative">
+                        <img src="https://upload.wikimedia.org/wikipedia/en/6/6c/Converge_-_Jane_Doe.jpg" onerror="this.src='https://placehold.co/300x300/111/FFF?text=Jane+Doe'" alt="Jane Doe" class="w-full aspect-square object-cover transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <i class="fas fa-play text-3xl text-white"></i>
+                        </div>
+                    </div>
+                    <h4 class="text-white font-bold leading-tight">Jane Doe</h4>
+                    <p class="text-gray-500 text-sm">Converge (2001)</p>
+                    <p class="text-xs text-zinc-600 mt-1">混沌美学的极致，Mathcore 的巅峰。</p>
+                </div>
+
+                <!-- Album 2 -->
+                <div class="album-card group cursor-pointer">
+                    <div class="overflow-hidden rounded-lg mb-3 relative">
+                        <img src="https://upload.wikimedia.org/wikipedia/en/8/8d/Killswitch_Engage_-_Alive_or_Just_Breathing.jpg" onerror="this.src='https://placehold.co/300x300/222/FFF?text=AOJB'" alt="Alive or Just Breathing" class="w-full aspect-square object-cover transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <i class="fas fa-play text-3xl text-white"></i>
+                        </div>
+                    </div>
+                    <h4 class="text-white font-bold leading-tight">Alive or Just Breathing</h4>
+                    <p class="text-gray-500 text-sm">Killswitch Engage (2002)</p>
+                    <p class="text-xs text-zinc-600 mt-1">旋律金属核的教科书。</p>
+                </div>
+
+                <!-- Album 3 -->
+                <div class="album-card group cursor-pointer">
+                    <div class="overflow-hidden rounded-lg mb-3 relative">
+                        <img src="https://upload.wikimedia.org/wikipedia/en/2/21/Parkway_Drive_-_Horizons.jpg" onerror="this.src='https://placehold.co/300x300/333/FFF?text=Horizons'" alt="Horizons" class="w-full aspect-square object-cover transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <i class="fas fa-play text-3xl text-white"></i>
+                        </div>
+                    </div>
+                    <h4 class="text-white font-bold leading-tight">Horizons</h4>
+                    <p class="text-gray-500 text-sm">Parkway Drive (2007)</p>
+                    <p class="text-xs text-zinc-600 mt-1">澳洲重型音乐的里程碑，完美的 Breakdowns。</p>
+                </div>
+
+                <!-- Album 4 -->
+                <div class="album-card group cursor-pointer">
+                    <div class="overflow-hidden rounded-lg mb-3 relative">
+                        <img src="https://upload.wikimedia.org/wikipedia/en/0/0d/Sempiternal_-_Bring_Me_the_Horizon.png" onerror="this.src='https://placehold.co/300x300/444/FFF?text=Sempiternal'" alt="Sempiternal" class="w-full aspect-square object-cover transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <i class="fas fa-play text-3xl text-white"></i>
+                        </div>
+                    </div>
+                    <h4 class="text-white font-bold leading-tight">Sempiternal</h4>
+                    <p class="text-gray-500 text-sm">Bring Me The Horizon (2013)</p>
+                    <p class="text-xs text-zinc-600 mt-1">将电子乐完美融入，定义了现代声音。</p>
+                </div>
+                 <!-- Album 5 -->
+                 <div class="album-card group cursor-pointer">
+                    <div class="overflow-hidden rounded-lg mb-3 relative">
+                        <img src="https://upload.wikimedia.org/wikipedia/en/2/2e/Architects_-_All_Our_Gods_Have_Abandoned_Us.png" onerror="this.src='https://placehold.co/300x300/555/FFF?text=AOGHAU'" alt="All Our Gods" class="w-full aspect-square object-cover transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <i class="fas fa-play text-3xl text-white"></i>
+                        </div>
+                    </div>
+                    <h4 class="text-white font-bold leading-tight">All Our Gods...</h4>
+                    <p class="text-gray-500 text-sm">Architects (2016)</p>
+                    <p class="text-xs text-zinc-600 mt-1">情感最浓烈、政治性最强的现代经典。</p>
+                </div>
+
+                 <!-- Album 6 -->
+                 <div class="album-card group cursor-pointer">
+                    <div class="overflow-hidden rounded-lg mb-3 relative">
+                        <img src="https://upload.wikimedia.org/wikipedia/en/f/f0/August_Burns_Red_-_Constellations.jpg" onerror="this.src='https://placehold.co/300x300/666/FFF?text=Constellations'" alt="Constellations" class="w-full aspect-square object-cover transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <i class="fas fa-play text-3xl text-white"></i>
+                        </div>
+                    </div>
+                    <h4 class="text-white font-bold leading-tight">Constellations</h4>
+                    <p class="text-gray-500 text-sm">August Burns Red (2009)</p>
+                    <p class="text-xs text-zinc-600 mt-1">技术性与重型的完美平衡。</p>
+                </div>
+
+                 <!-- Album 7 -->
+                 <div class="album-card group cursor-pointer">
+                    <div class="overflow-hidden rounded-lg mb-3 relative">
+                        <img src="https://upload.wikimedia.org/wikipedia/en/a/a5/As_I_Lay_Dying_-_An_Ocean_Between_Us.jpg" onerror="this.src='https://placehold.co/300x300/777/FFF?text=Ocean'" alt="An Ocean Between Us" class="w-full aspect-square object-cover transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <i class="fas fa-play text-3xl text-white"></i>
+                        </div>
+                    </div>
+                    <h4 class="text-white font-bold leading-tight">An Ocean Between Us</h4>
+                    <p class="text-gray-500 text-sm">As I Lay Dying (2007)</p>
+                    <p class="text-xs text-zinc-600 mt-1">获得了格莱美提名的重型巨作。</p>
+                </div>
+
+                 <!-- Album 8 -->
+                 <div class="album-card group cursor-pointer">
+                    <div class="overflow-hidden rounded-lg mb-3 relative">
+                        <img src="https://upload.wikimedia.org/wikipedia/en/f/f4/Underoath_-_Define_the_Great_Line.jpg" onerror="this.src='https://placehold.co/300x300/888/FFF?text=Define'" alt="Define The Great Line" class="w-full aspect-square object-cover transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <i class="fas fa-play text-3xl text-white"></i>
+                        </div>
+                    </div>
+                    <h4 class="text-white font-bold leading-tight">Define The Great Line</h4>
+                    <p class="text-gray-500 text-sm">Underoath (2006)</p>
+                    <p class="text-xs text-zinc-600 mt-1">后硬核与金属核的交汇点。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Expanded Bands Roster -->
+    <section id="bands" class="py-24 bg-hero-pattern bg-cover bg-fixed bg-center relative">
+        <div class="absolute inset-0 bg-black/80"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-display font-bold text-white">名人堂 <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-white">Roster</span></h2>
+                <p class="text-gray-400 mt-4">从 90 年代的先驱到如今的排行榜冠军。</p>
+            </div>
+
+            <!-- Category 1: The Pioneers -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-bold text-white border-l-4 border-zinc-500 pl-4 mb-6 flex items-center">
+                    THE PIONEERS <span class="text-xs bg-zinc-800 ml-3 px-2 py-1 text-gray-400 rounded">90s</span>
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-zinc-900/80 backdrop-blur p-6 hover:bg-zinc-800 transition-colors border border-white/5">
+                        <h4 class="text-xl font-bold text-white">Earth Crisis</h4>
+                        <p class="text-sm text-gray-400 mt-2">Straight Edge 运动的领袖，为 Metalcore 带来了政治态度和早期的 chug 节奏。</p>
+                    </div>
+                    <div class="bg-zinc-900/80 backdrop-blur p-6 hover:bg-zinc-800 transition-colors border border-white/5">
+                        <h4 class="text-xl font-bold text-white">Converge</h4>
+                        <p class="text-sm text-gray-400 mt-2">来自波士顿的传奇。他们的《Jane Doe》是极端音乐美学的最高标准。</p>
+                    </div>
+                    <div class="bg-zinc-900/80 backdrop-blur p-6 hover:bg-zinc-800 transition-colors border border-white/5">
+                        <h4 class="text-xl font-bold text-white">Botch</h4>
+                        <p class="text-sm text-gray-400 mt-2">虽然寿命不长，但他们复杂的数学摇滚元素深深影响了后来的乐队。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category 2: The Titans -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-bold text-white border-l-4 border-accent-red pl-4 mb-6 flex items-center">
+                    THE TITANS <span class="text-xs bg-zinc-800 ml-3 px-2 py-1 text-gray-400 rounded">Arena Headliners</span>
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Band Card -->
+                    <div class="group relative h-80 rounded-xl overflow-hidden cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=1000&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-60 group-hover:opacity-100" alt="Parkway Drive">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6">
+                            <h4 class="text-2xl font-bold text-white font-display">Parkway Drive</h4>
+                            <p class="text-gray-300 text-sm mt-1">来自澳洲拜伦湾的冲浪者，如今的体育场级金属巨星。</p>
+                        </div>
+                    </div>
+                    <!-- Band Card -->
+                    <div class="group relative h-80 rounded-xl overflow-hidden cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=1000&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-60 group-hover:opacity-100" alt="BMTH">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6">
+                            <h4 class="text-2xl font-bold text-white font-display">Bring Me The Horizon</h4>
+                            <p class="text-gray-300 text-sm mt-1">最具争议也最成功的乐队，从死亡核到流行摇滚的跨越。</p>
+                        </div>
+                    </div>
+                    <!-- Band Card -->
+                    <div class="group relative h-80 rounded-xl overflow-hidden cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?q=80&w=1000&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-60 group-hover:opacity-100" alt="Architects">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6">
+                            <h4 class="text-2xl font-bold text-white font-display">Architects</h4>
+                            <p class="text-gray-300 text-sm mt-1">Tom Searle 的遗作将乐队推向了神坛。"Blegh!"</p>
+                        </div>
+                    </div>
+                    <!-- Band Card -->
+                    <div class="group relative h-80 rounded-xl overflow-hidden cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1459749411177-0473ef71617b?q=80&w=1000&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-60 group-hover:opacity-100" alt="KSE">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6">
+                            <h4 class="text-2xl font-bold text-white font-display">Killswitch Engage</h4>
+                            <p class="text-gray-300 text-sm mt-1">Adam D 和 Jesse/Howard 的组合定义了 21 世纪初的声音。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+             <!-- Category 3: The New Blood -->
+             <div>
+                <h3 class="text-2xl font-bold text-white border-l-4 border-blue-500 pl-4 mb-6 flex items-center">
+                    THE NEW BLOOD <span class="text-xs bg-zinc-800 ml-3 px-2 py-1 text-gray-400 rounded">Modern / Djent / Heavy</span>
+                </h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="bg-zinc-900/50 border border-zinc-800 p-4 rounded hover:border-blue-500 transition-colors">
+                        <h4 class="text-white font-bold">Spiritbox</h4>
+                        <p class="text-xs text-gray-500 mt-1">幽灵般的氛围与极重riff的结合。</p>
+                    </div>
+                    <div class="bg-zinc-900/50 border border-zinc-800 p-4 rounded hover:border-blue-500 transition-colors">
+                        <h4 class="text-white font-bold">Knocked Loose</h4>
+                        <p class="text-xs text-gray-500 mt-1">让 Metalcore 重新变得恐怖和极度沉重。</p>
+                    </div>
+                    <div class="bg-zinc-900/50 border border-zinc-800 p-4 rounded hover:border-blue-500 transition-colors">
+                        <h4 class="text-white font-bold">Bad Omens</h4>
+                        <p class="text-xs text-gray-500 mt-1">病毒式传播的现代金属，融合流行元素。</p>
+                    </div>
+                    <div class="bg-zinc-900/50 border border-zinc-800 p-4 rounded hover:border-blue-500 transition-colors">
+                        <h4 class="text-white font-bold">Polaris</h4>
+                        <p class="text-xs text-gray-500 mt-1">来自澳洲的新生代领军人物，吉他编排极佳。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Culture & Mosh Pit -->
+    <section id="culture" class="py-24 bg-metal-black relative">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center gap-16">
+                <div class="w-full md:w-1/2">
+                    <div class="relative border-8 border-zinc-900 rounded-full overflow-hidden w-[300px] h-[300px] md:w-[400px] md:h-[400px] mx-auto animate-[spin_30s_linear_infinite] hover:animate-none">
+                        <img src="https://images.unsplash.com/photo-1533174072545-e8d4aa97edf9?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover" alt="Circle Pit">
+                        <div class="absolute inset-0 flex items-center justify-center bg-black/50">
+                            <h3 class="text-4xl font-display font-bold text-white uppercase tracking-widest">Circle Pit</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2">
+                    <h2 class="text-4xl font-display font-bold text-white mb-6">现场 <span class="text-accent-red">法则</span></h2>
+                    <div class="space-y-8">
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-2">01. The Mosh Pit</h4>
+                            <p class="text-gray-400">
+                                不是为了打架，而是为了释放能量。如果你看到有人摔倒了，<span class="text-white font-bold">立刻把他扶起来</span>。这是黄金法则。
+                            </p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-2">02. Wall of Death</h4>
+                            <p class="text-gray-400">
+                                当乐队分开人群，两边如同红海分开。当 breakdown 响起，两边的人群全速冲撞在一起。勇者的游戏。
+                            </p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-2">03. Hardcore Dancing / Crowdkilling</h4>
+                            <p class="text-gray-400">
+                                在更偏 Hardcore 的现场，你会看到大风车（Windmills）和高抬腿（Two-stepping）。注意保持距离，以免误伤。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- [RESTORED] Call to Action / Playlist from V1 -->
+    <section class="py-16 bg-blood-red relative overflow-hidden">
+        <div class="absolute inset-0 bg-black/20"></div>
+        <div class="absolute -right-20 -top-20 text-white/10 text-9xl font-display font-bold rotate-12 select-none">MOSHPIT</div>
+        
+        <div class="container mx-auto px-6 relative z-10 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-6 font-display">准备好进入 Circle Pit 了吗？</h2>
+            <p class="text-white/80 mb-8 max-w-2xl mx-auto">
+                Metalcore 不仅仅是音乐，它是一种宣泄，一种能量的释放。带上耳机，感受音浪的冲击。
+            </p>
+            <div class="flex justify-center gap-4">
+                <button class="bg-black text-white px-8 py-3 rounded-full font-bold hover:bg-zinc-800 transition-colors flex items-center gap-2">
+                    <i class="fab fa-spotify text-green-500 text-xl"></i> Spotify 歌单
+                </button>
+                <button class="bg-white text-black px-8 py-3 rounded-full font-bold hover:bg-gray-200 transition-colors flex items-center gap-2">
+                    <i class="fab fa-apple text-black text-xl"></i> Apple Music
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-16 border-t border-zinc-900">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="md:col-span-2">
+                    <div class="text-3xl font-display font-bold text-white uppercase flex items-center gap-2 mb-4">
+                        <i class="fas fa-bolt text-zinc-700"></i> METALCORE
+                    </div>
+                    <p class="text-gray-500 max-w-sm leading-relaxed">
+                        这是一个致力于推广 Metalcore 文化的非营利性粉丝网站。我们将愤怒转化为艺术，将噪音转化为旋律。
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold uppercase tracking-widest mb-4">导航</h4>
+                    <ul class="space-y-2 text-gray-500 text-sm">
+                        <li><a href="#history" class="hover:text-accent-red">历史发展</a></li>
+                        <li><a href="#subgenres" class="hover:text-accent-red">子流派介绍</a></li>
+                        <li><a href="#bands" class="hover:text-accent-red">乐队推荐</a></li>
+                        <li><a href="#culture" class="hover:text-accent-red">现场文化</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold uppercase tracking-widest mb-4">社交媒体</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-zinc-900 flex items-center justify-center text-gray-400 hover:bg-accent-red hover:text-white transition-all"><i class="fab fa-spotify"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-zinc-900 flex items-center justify-center text-gray-400 hover:bg-accent-red hover:text-white transition-all"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-zinc-900 flex items-center justify-center text-gray-400 hover:bg-accent-red hover:text-white transition-all"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-zinc-900 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-700">
+                <p>&copy; 2025 Metalcore World. Stay Heavy.</p>
+                <p>Designed with raw energy.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 bg-accent-red text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg translate-y-32 transition-transform duration-500 z-50 hover:bg-red-700">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Playback Overlay (Updated) -->
+    <div id="player-toast" class="fixed bottom-8 left-8 bg-zinc-900/90 backdrop-blur border border-zinc-700 p-4 rounded-lg shadow-2xl transform translate-y-40 transition-transform duration-500 z-50 flex items-center gap-4 max-w-sm border-l-4 border-l-accent-red">
+        <div class="w-10 h-10 bg-zinc-800 flex items-center justify-center rounded-full">
+            <i class="fas fa-volume-up text-accent-red animate-pulse"></i>
+        </div>
+        <div>
+            <h4 class="text-white font-bold text-sm" id="player-title">Preview Playing</h4>
+            <p class="text-gray-400 text-xs">Spotify/Apple Music Preview</p>
+        </div>
+        <button onclick="closePlayer()" class="ml-auto text-gray-500 hover:text-white"><i class="fas fa-times"></i></button>
+    </div>
+
+    <script>
+        // Mobile Menu Logic
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+            menu.classList.toggle('flex');
+        });
+
+        // Navbar Scroll Effect & Back to Top
+        const nav = document.getElementById('navbar');
+        const backToTop = document.getElementById('back-to-top');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.replace('bg-metal-black/95', 'bg-metal-black');
+                nav.classList.add('shadow-lg');
+            } else {
+                nav.classList.replace('bg-metal-black', 'bg-metal-black/95');
+                nav.classList.remove('shadow-lg');
+            }
+
+            if (window.scrollY > 500) {
+                backToTop.classList.remove('translate-y-32');
+            } else {
+                backToTop.classList.add('translate-y-32');
+            }
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Mock Player
+        function playDemo(bandName) {
+            const toast = document.getElementById('player-toast');
+            const title = document.getElementById('player-title');
+            title.innerText = `Now Playing: ${bandName}`;
+            toast.classList.remove('translate-y-40');
+            setTimeout(() => {
+               // Auto hide after 5s if needed, or keep open
+            }, 5000);
+        }
+        
+        function closePlayer() {
+            document.getElementById('player-toast').classList.add('translate-y-40');
+        }
+
+        // Add smooth scrolling for all anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                menu.classList.add('hidden');
+                menu.classList.remove('flex');
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
